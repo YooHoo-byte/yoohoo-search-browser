@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      :root {
+        --bg: #1c1c1e;
+        --text: #f5f5f7;
+        --accent: #0071e3;
+        --card-bg: rgba(255, 255, 255, 0.05);
+      }
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .container {
+        width: 100%;
+        max-width: 800px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        letter-spacing: -1px;
+      }
+      .search-box {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+      .search-box:focus-within {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--accent);
+        box-shadow: 0 0 20px rgba(0, 113, 227, 0.2);
+      }
+      input {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 20px;
+        width: 100%;
+        outline: none;
+      }
+      .shortcuts {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+      .shortcut {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 20px;
+        width: 120px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease;
+      }
+      .shortcut:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+      .label {
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Yoohoo Browser</h1>
+      <form onsubmit="search(event)">
+        <div class="search-box">
+          <input
+            type="text"
+            id="q"
+            placeholder="Search the stellar web..."
+            autofocus
+          />
+        </div>
+      </form>
+      <div class="shortcuts">
+        <a href="https://yoohoo-search.web.app/" class="shortcut">
+          <div class="icon">🔍</div>
+          <div class="label">Yoohoo Search</div>
+        </a>
+        <a href="https://yoohoo-search.web.app/console/" class="shortcut">
+          <div class="icon">✨</div>
+          <div class="label">Steven Blonco</div>
+        </a>
+        <a href="https://yoohoo-search.web.app/dashboard/" class="shortcut">
+          <div class="icon">📊</div>
+          <div class="label">Dashboard</div>
+        </a>
+      </div>
+    </div>
+    <script>
+      function search(e) {
+        e.preventDefault();
+        const q = document.getElementById("q").value;
+        if (q) {
+          window.location.href = `https://yoohoo-search.web.app/search?q=${encodeURIComponent(
+            q
+          )}`;
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+pkgbase = yoohoo-browser-bin
+	pkgdesc = A privacy-first search browser powered by Steven Blonco AI
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://yoohoo-search.web.app/browser
+	arch = x86_64
+	license = custom
+	depends = fuse2
+	depends = gtk3
+	depends = nss
+	depends = libxss
+	provides = yoohoo-browser
+	conflicts = yoohoo-browser
+	source = https://yoohoo-search.web.app/builds/YooHooBrowser-x86_64.AppImage
+	sha256sums = 2631a16094fab9b895cf89c7e7aed9379dc7bd7ba8b361ddd804fb7d049f352d
+
+pkgname = yoohoo-browser-bin

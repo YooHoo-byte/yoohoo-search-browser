@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=YooHoo Browser
+Comment=A privacy-first, AI-powered browser
+Exec=yoohoo-browser %U
+Icon=yoohoo-browser
+Type=Application
+Categories=Network;WebBrowser;
+Terminal=false
+StartupNotify=true

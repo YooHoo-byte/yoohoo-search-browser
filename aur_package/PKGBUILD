@@ -1,0 +1,40 @@
+# Maintainer: Pansilu Inc <admin@pansilu.com>
+pkgname=yoohoo-browser-bin
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="A privacy-first search browser powered by Steven Blonco AI"
+arch=('x86_64')
+url="https://yoohoo-search.web.app/browser"
+license=('custom')
+depends=('fuse2' 'gtk3' 'nss' 'libxss')
+provides=('yoohoo-browser')
+conflicts=('yoohoo-browser')
+source=("https://yoohoo-search.web.app/builds/YooHooBrowser-x86_64.AppImage")
+sha256sums=('2631a16094fab9b895cf89c7e7aed9379dc7bd7ba8b361ddd804fb7d049f352d')
+
+package() {
+    # Install AppImage
+    install -Dm755 "${srcdir}/YooHooBrowser-x86_64.AppImage" "${pkgdir}/opt/${pkgname}/yoohoo-browser.AppImage"
+
+    # Create /usr/bin symlink
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s "/opt/${pkgname}/yoohoo-browser.AppImage" "${pkgdir}/usr/bin/yoohoo-browser"
+
+    # Extract icon and desktop file from AppImage for system integration
+    # Note: We can't mount the AppImage inside the fakeroot environment easily.
+    # Ideally, we should include these as separate source files or extract them.
+    # For this bin package, we will rely on the app running once to register itself if possible, 
+    # or better, just manually construct a desktop file here.
+    
+    install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/yoohoo-browser.desktop" <<EOF
+[Desktop Entry]
+Name=YooHoo Browser
+Comment=A privacy-first, AI-powered browser
+Exec=yoohoo-browser %U
+Icon=yoohoo-browser
+Type=Application
+Categories=Network;WebBrowser;
+Terminal=false
+StartupNotify=true
+EOF
+}
